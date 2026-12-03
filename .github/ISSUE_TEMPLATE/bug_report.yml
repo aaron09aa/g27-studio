@@ -1,0 +1,15 @@
+name: Bug report / Reportar problema
+description: Report a reproducible problem without personal information.
+body:
+  - type: textarea
+    attributes:
+      label: What happened? / ¿Qué ocurrió?
+      description: Steps, expected result and actual result.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Environment / Entorno
+      description: App version, Windows, wheel, drivers, Chiaki-ng, force engine and centering mode. Do not include credentials or private settings.
+    validations:
+      required: true

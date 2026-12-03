@@ -1,0 +1,14 @@
+/runtime/
+/backend/deps/
+/.cache/
+/dist/
+/*.exe
+**/__pycache__/
+*.pyc
+*.log
+settings*.json
+g27_map.json
+*backup*/
+*.pfx
+*.pem
+.env*

@@ -1,0 +1,25 @@
+name: Windows build and tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Fetch verified dependencies
+        shell: powershell
+        run: ./bootstrap.ps1
+      - name: Build, test and package
+        shell: powershell
+        run: ./package.ps1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: G27Studio-windows-x64
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
